@@ -1,5 +1,5 @@
 {
   "key": "k1",
-  "payload": "eyJzY2hlbWEiOiJhcnRodXItZW5kcG9pbnRzLXYxIiwiYXBwIjoiYXJ0aHVyLXZwbiIsInNlcSI6MSwiaXNzdWVkIjoxNzk0ODUwOTUxLCJleHBpcmVzIjoxODAyNjI2OTUxLCJwYW5lbHMiOlsiaHR0cHM6Ly9wYW5lbC54cS12cG4uY29tIl0sInJldm9rZWRfa2V5cyI6W119",
-  "sig": "MEYCIQDr5z7nJcqEuhpfVomijW+oynba3OwyO8azFrH/mah2ggIhAIMAN1Yal5kAX5TDWDr6Qk8QSPJQmVqQ6+40e+ThEEgo"
+  "payload": "eyJzY2hlbWEiOiJhcnRodXItZW5kcG9pbnRzLXYxIiwiYXBwIjoiYXJ0aHVyLXZwbiIsInNlcSI6MSwiaXNzdWVkIjoxNzk2MTU5NzU5LCJleHBpcmVzIjoxODAzOTM1NzU5LCJwYW5lbHMiOlsiaHR0cHM6Ly9wYW5lbC54cS12cG4uY29tIl0sInJldm9rZWRfa2V5cyI6W119",
+  "sig": "MEYCIQCGzWNsFn8VlcBXstdZRd2rqYTZhb4dNx/4HD/Hw8P5kwIhAOe4YRehKtaC1oCOfcMrCJ+NqCwg7soRDnlZ/csVZEVE"
 }
