@@ -85,11 +85,33 @@ def sign_payload(body, key_id, key_file):
     return {'key': key_id, 'payload': base64.b64encode(payload).decode(), 'sig': base64.b64encode(sig).decode()}
 
 
+RELEASES = 'https://api.github.com/repos/TspKchn/arthur-endpoints/releases/latest'
+ASSET = 'Arthur-VPN-Setup.exe'
+
+
+def latest_release(extra):
+    """The newest published release (drafts and pre-releases never count): its installer, version and description."""
+    import urllib.request
+    headers = {'User-Agent': 'arthur-endpoints-signer', 'Accept': 'application/vnd.github+json'}
+    if os.environ.get('GH_TOKEN'): headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
+    with urllib.request.urlopen(urllib.request.Request(RELEASES, headers=headers), timeout=60) as r:
+        release = json.load(r)
+    tag = re.fullmatch(r'v(\d+\.\d+\.\d+)', str(release.get('tag_name', '')))
+    if not tag: raise SystemExit('Latest release tag must be like v1.2.3, got %r' % release.get('tag_name'))
+    urls = [a['browser_download_url'] for a in release.get('assets', []) if a.get('name') == ASSET]
+    if not urls: raise SystemExit('Latest release has no ' + ASSET + ' attached')
+    label = tag.group(1)
+    notes = str(release.get('body') or '').replace('\r', '').strip() or 'อัปเดตเป็นรุ่น ' + label
+    return {'version': label + '.0', 'label': label, 'url': urls[0], 'notes': notes, 'min_version': str(extra.get('min_version') or '')}
+
+
 def sign_windows(key_id, key_file):
-    """windows.json (edited by hand) -> windows-update.json. SHA-256 and size come from downloading the installer."""
+    """windows.json -> windows-update.json. With "auto": true the version comes from the newest GitHub release; otherwise
+    from the fields written in windows.json. SHA-256 and size come from downloading the installer."""
     src = ROOT / 'windows.json'
     if not src.is_file(): return
     w = json.loads(src.read_text(encoding='utf-8'))
+    if w.get('auto') is True: w = latest_release(w)
     version, url = str(w['version']), str(w['url'])
     if not VERSION.fullmatch(version): raise SystemExit('windows.json version must be like 1.0.0.11')
     if not url.startswith('https://'): raise SystemExit('windows.json url must be https://')

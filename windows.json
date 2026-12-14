@@ -1,7 +1,4 @@
 {
-  "version": "1.2.2.0",
-  "label": "1.2.2",
-  "url": "https://github.com/TspKchn/arthur-endpoints/releases/download/v1.2.2/Arthur-VPN-Setup.exe",
-  "min_version": "",
-  "notes": "รุ่น 1.2.2: เติมเวลา FREE ด้วยมือถือ หน้าตาใหม่เหมือนแอปมือถือ และสายฟ้าลื่นขึ้นทุกจอ"
+  "auto": true,
+  "min_version": ""
 }

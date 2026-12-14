@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: '17 3 1 * *'   # re-sign monthly so the file never expires (valid 90 days)
   workflow_dispatch: {}
+  # Publishing a release is enough: the Windows update notice follows the newest one (pre-releases are not offered).
+  release:
+    types: [published, released, deleted, unpublished]
 permissions:
   contents: write
 concurrency: sign-endpoints
@@ -14,9 +17,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # a release event would otherwise check out the tag
       - name: Sign with the k1 key from repository secrets
         env:
           ENDPOINTS_K1: ${{ secrets.ENDPOINTS_K1 }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           test -n "$ENDPOINTS_K1" || { echo 'Secret ENDPOINTS_K1 is missing'; exit 1; }
           umask 077
