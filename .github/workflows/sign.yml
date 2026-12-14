@@ -36,3 +36,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add endpoints.json windows-update.json 2>/dev/null || git add endpoints.json
           git diff --cached --quiet || { git commit -m "Sign endpoints.json"; git push; }
+      - name: Tell the panel to read the new release now (it fetches from GitHub itself)
+        run: |
+          url=$(python3 -c "import json;print(json.load(open('panel.json'))['panels'][0].rstrip('/'))")
+          curl -fsS -m 20 -X POST "$url/index.php?r=windows-release-ping" || echo "Panel not told; it refreshes by itself within minutes"
