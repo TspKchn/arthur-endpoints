@@ -1,7 +1,7 @@
 {
-  "version": "1.1.2.0",
-  "label": "1.1.2",
-  "url": "https://github.com/TspKchn/arthur-endpoints/releases/download/v1.1.2/Arthur-VPN-1.1.2-Install.exe",
+  "version": "1.2.1.0",
+  "label": "1.2.1",
+  "url": "https://github.com/TspKchn/arthur-endpoints/releases/download/v1.2.1/Arthur-VPN-Setup.exe",
   "min_version": "",
-  "notes": "รุ่น 1.1.2: แก้ตัวหนังสือในปุ่มแถบซ้ายล้นปุ่ม"
+  "notes": "รุ่น 1.2.1: หน้าตาใหม่เหมือนแอปมือถือ สายฟ้าลื่นขึ้นทุกจอ และปุ่มภาษาไทย/อังกฤษ"
 }
